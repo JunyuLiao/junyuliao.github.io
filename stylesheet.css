@@ -18,7 +18,6 @@
      --accent        #1772d0  Clickable links ONLY.
      --accent-hover  #f09228  Hover/focus state for links.
      --highlight-bg  #ffffd0  Optional highlighted rows (.highlight).
-     (Section badges use the inline pastel colors set in index.html.)
 
    Typography:
      32px name (h1), 22px section headings (h2), 14px body (normal ~1.2
@@ -221,53 +220,46 @@ h2 {
   color: var(--text-muted);
 }
 
-.section-header {
+.section-header,
+.publications {
   padding: 16px;
 }
 
-.highlight {
-  background-color: var(--highlight-bg);
+.paper {
+  margin-top: 12px;
 }
 
 .paper.highlighted {
   background-color: var(--highlight-bg);
 }
 
-.papers {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.paper,
 .entry {
   display: grid;
-  grid-template-columns: 192px minmax(0, 1fr);
+  grid-template-columns: 112px minmax(0, 1fr);
   align-items: center;
 }
 
-.paper-media,
-.entry-badge {
-  padding: 16px;
+.entry-logo {
+  display: grid;
+  place-items: center;
+  padding: 12px;
 }
 
-.entry-badge {
-  text-align: center;
+.entry-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 56px;
 }
 
-.paper-info,
 .entry-info {
-  padding: 8px;
+  padding: 8px 16px 8px 8px;
 }
 
 .papertitle {
   font-size: inherit;
   font-weight: 700;
-}
-
-.paper-links {
-  color: var(--text-muted);
 }
 
 .paper-authors {
@@ -279,30 +271,8 @@ h2 {
   white-space: nowrap;
 }
 
-.paper-desc {
-  margin: 14px 0 0;
-}
-
 .entry-desc {
   margin: 8px 0 0;
-}
-
-.paper-media > img {
-  width: 160px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.colored-box {
-  color: var(--text);
-  padding: 20px;
-  display: inline-block;
-  border-radius: 10px;
-}
-
-.entry-badge .colored-box {
-  width: 128px;
 }
 
 .site-footer {
@@ -342,32 +312,16 @@ h2 {
     font-size: 28px;
   }
 
-  .paper,
   .entry {
-    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
   }
 
-  .paper-media,
-  .entry-badge {
-    padding: 12px 8px 12px 12px;
+  .entry-logo img {
+    max-height: 44px;
   }
 
-  .paper-info,
   .entry-info {
-    padding: 10px 12px 10px 6px;
-  }
-
-  .paper-media > img {
-    width: 104px;
-  }
-
-  .entry-badge .colored-box {
-    padding: 12px 8px;
-    width: 104px;
-  }
-
-  .colored-box h2 {
-    font-size: 15px;
+    padding: 10px 16px 10px 6px;
   }
 
   .site-footer {

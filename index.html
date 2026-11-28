@@ -24,9 +24,9 @@
           <h1 class="name">Junyu Liao</h1>
           <p>
             I'm a final-year undergraduate at <a href="https://hkust.edu.hk/">HKUST</a>, majoring in Computer Science with an additional major in Mathematics.
-            Since May 2026, I have been a visiting research scholar at <a href="https://siebelschool.illinois.edu/">UIUC</a>, working with <a href="https://www.fanlai.me/">Fan Lai</a> on efficient inference for diffusion language models.
-            At HKUST, I work on high-dimensional regret minimization with <a href="https://www.cse.ust.hk/~raywong/">Raymond Chi-Wing Wong</a>, <a href="https://personal.denison.edu/~lalla/">Ashwin Lall</a>, and <a href="https://www.cs.miami.edu/home/ogihara/">Mitsunori Ogihara</a>.
-            I also interned at <a href="https://www.tencentcloud.com/">Tencent Cloud</a>, where I built LLM agents for cloud network troubleshooting.
+            Since May 2026, I have been a visiting research intern at <a href="https://siebelschool.illinois.edu/">UIUC</a>, working with <a href="https://www.fanlai.me/">Fan Lai</a> on efficient inference for diffusion language models.
+            Previously at HKUST, I worked on data mining supervised by <a href="https://www.cse.ust.hk/~raywong/">Raymond Chi-Wing Wong</a>, <a href="https://personal.denison.edu/~lalla/">Ashwin Lall</a>, and <a href="https://www.cs.miami.edu/home/ogihara/">Mitsunori Ogihara</a>.
+            I also interned at <a href="https://www.tencentcloud.com/">Tencent Cloud</a>, where I built agents for cloud network troubleshooting.
           </p>
           <p>
             I am applying to Ph.D. and M.S. programs in computer science for Fall 2027.
@@ -35,7 +35,8 @@
             <a href="mailto:jy204659@gmail.com">Email</a> &nbsp;/&nbsp;
             <a href="data/Junyu_Liao_CV.pdf">CV</a> &nbsp;/&nbsp;
             <a href="https://github.com/JunyuLiao">GitHub</a> &nbsp;/&nbsp;
-            <a href="https://www.linkedin.com/in/junyu-liao-3857b441a/">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/junyu-liao-3857b441a/">LinkedIn</a> &nbsp;/&nbsp;
+            <a href="https://www.instagram.com/jliaoak_/">Instagram</a>
           </p>
         </div>
         <div class="bio-photo">
@@ -46,41 +47,25 @@
       <section class="section-header">
         <h2>Research</h2>
         <p>
-          I'm broadly interested in machine learning systems, especially efficient inference for large models.
-          My current work studies adaptive sparse computation for diffusion language models: how local approximations affect the full denoising trajectory, and how to turn algorithmic savings into real GPU speedups.
+          I'm broadly interested in AI systems, especially efficient inference and serving under new architecture and systems.
+          My current work studies adaptive sparse attention for diffusion language models: how local optimizations affect full trajectories, and how to co-design algorithms and runtimes for real GPU speedups.
           I'm also interested in systems for agentic inference, where model calls, context, tools, and environment state jointly determine end-to-end task completion.
           Earlier, I worked on interactive preference learning over high-dimensional databases.
         </p>
       </section>
 
-      <section class="section-header">
+      <section class="publications">
         <h2>Publications</h2>
-      </section>
-
-      <section class="papers">
-      <article class="paper">
-        <div class="paper-media">
-          <img src="images/fhdr.png" alt="Schematic of interactive regret minimization: database tuples, the skyline, and a user utility direction" width="160" height="160">
-        </div>
-        <div class="paper-info">
-          <a href="https://arxiv.org/abs/2512.24078" class="papertitle">High-dimensional Regret Minimization</a>
+        <article class="paper">
+          <div class="papertitle">High-dimensional Regret Minimization</div>
           <div class="paper-authors"><strong>Junyu Liao</strong>, <a href="https://personal.denison.edu/~lalla/">Ashwin Lall</a>, <a href="https://www.cs.miami.edu/home/ogihara/">Mitsunori Ogihara</a>, <a href="https://www.cse.ust.hk/~raywong/">Raymond Chi-Wing Wong</a></div>
           <div class="paper-venue"><em>arXiv preprint</em> &mdash; under review at ICDE 2027</div>
-          <div class="paper-links"><a href="https://arxiv.org/abs/2512.24078">arXiv</a> / <a href="https://arxiv.org/pdf/2512.24078">pdf</a></div>
-          <p class="paper-desc">FHDR is a scalable C++ framework for high-dimensional k-regret minimization that exploits sparse linear user preferences through adaptive dimension reduction and implicit preference refinement. AttributeSubset handles limited- and zero-feedback settings with skyline pruning and regret-transfer guarantees.</p>
-        </div>
-      </article>
-      <article class="paper">
-        <div class="paper-media">
-          <img src="images/sparse_dllm.png" alt="Schematic of a block-sparse attention mask with retained and skipped key-value blocks" width="160" height="160">
-        </div>
-        <div class="paper-info">
-          <span class="papertitle">Stable-dLLM: Taming Denoising Step Inflation with Balanced Value-Aware Sparse Attention</span>
-          <div class="paper-authors"><strong>Junyu Liao</strong>, with collaborators in <a href="https://www.fanlai.me/">Fan Lai</a>'s group at UIUC</div>
+          <div><a href="https://arxiv.org/abs/2512.24078">arXiv</a></div>
+        </article>
+        <article class="paper">
+          <div class="papertitle">Stable-dLLM: Taming Denoising Step Inflation with Balanced Value-Aware Sparse Attention</div>
           <div class="paper-venue"><em>In preparation for ICML 2027</em></div>
-          <p class="paper-desc">A training-free block-sparse attention framework for diffusion language models that tames denoising step inflation and preserves native generation quality through balanced, value-aware sparse attention. In preliminary experiments under aggressive pruning, value-direction routing improved RULER accuracy by 44.1 percentage points over BLASST. Hopper CUDA and Triton kernels reduced sparse-consumer latency by 16.5%.</p>
-        </div>
-      </article>
+        </article>
       </section>
 
       <section class="section-header">
@@ -89,22 +74,18 @@
 
       <section class="entries">
       <div class="entry">
-        <div class="entry-badge">
-          <div class="colored-box" style="background-color: #fcb97d;">
-            <h2>UIUC</h2>
-          </div>
+        <div class="entry-logo">
+          <img src="images/illinois-block-i.svg" alt="" width="242" height="350">
         </div>
         <div class="entry-info">
-          <span class="papertitle">Visiting Research Scholar</span>, <a href="https://siebelschool.illinois.edu/">University of Illinois Urbana-Champaign</a>
+          <span class="papertitle">Research Intern</span>, <a href="https://siebelschool.illinois.edu/">University of Illinois Urbana-Champaign</a>
           <div>May 2026 &ndash; Present &nbsp;&middot;&nbsp; Champaign, IL &nbsp;&middot;&nbsp; Advisor: <a href="https://www.fanlai.me/">Fan Lai</a></div>
           <p class="entry-desc">Proposed Stable-dLLM, a training-free block-sparse attention framework for diffusion language models. Formulated value-direction routing and causal query-sensitivity protection, and built Hopper CUDA and Triton kernels for native dLLM decoding.</p>
         </div>
       </div>
       <div class="entry">
-        <div class="entry-badge">
-          <div class="colored-box" style="background-color: #aaba9e;">
-            <h2>Tencent</h2>
-          </div>
+        <div class="entry-logo">
+          <img src="images/tencent-cloud.png" alt="" width="32" height="32">
         </div>
         <div class="entry-info">
           <span class="papertitle">Software Engineer Intern</span>, <a href="https://www.tencentcloud.com/">Tencent Cloud</a>, Virtual Private Cloud (VPC) team
@@ -113,14 +94,13 @@
         </div>
       </div>
       <div class="entry">
-        <div class="entry-badge">
-          <div class="colored-box" style="background-color: #c6b89e;">
-            <h2>HKUST</h2>
-          </div>
+        <div class="entry-logo">
+          <img src="images/hkust-emblem.jpg" alt="" width="273" height="256">
         </div>
         <div class="entry-info">
           <span class="papertitle">Research Intern</span>, <a href="https://cse.hkust.edu.hk/">The Hong Kong University of Science and Technology</a>
-          <div>Aug 2024 &ndash; Dec 2025 &nbsp;&middot;&nbsp; Advisor: <a href="https://www.cse.ust.hk/~raywong/">Raymond Chi-Wing Wong</a></div>
+          <div>Aug 2024 &ndash; Dec 2025 &nbsp;&middot;&nbsp; Hong Kong SAR</div>
+          <div>Supervisors: <a href="https://www.cse.ust.hk/~raywong/">Raymond Chi-Wing Wong</a>, <a href="https://personal.denison.edu/~lalla/">Ashwin Lall</a>, and <a href="https://www.cs.miami.edu/home/ogihara/">Mitsunori Ogihara</a></div>
           <p class="entry-desc">Proposed and independently built FHDR, a scalable C++ framework for high-dimensional k-regret minimization, including adaptive dimension reduction, two-phase group testing, AttributeSubset, and benchmarks over real and synthetic datasets.</p>
         </div>
       </div>
@@ -132,30 +112,26 @@
 
       <section class="entries">
       <div class="entry">
-        <div class="entry-badge">
-          <div class="colored-box" style="background-color: #edd892;">
-            <h2>HKUST</h2>
-          </div>
+        <div class="entry-logo">
+          <img src="images/hkust-emblem.jpg" alt="" width="273" height="256">
         </div>
         <div class="entry-info">
           <span class="papertitle">B.S. in Computer Science, additional major in Mathematics</span>
           <div><a href="https://hkust.edu.hk/">The Hong Kong University of Science and Technology</a></div>
           <div>Sep 2023 &ndash; May 2027 (expected)</div>
           <p class="entry-desc">Overall GPA: 4.13/4.3 (top 1%) &nbsp;&middot;&nbsp; Major GPA: 4.2/4.3</p>
+          <p class="entry-desc">Honors: University Scholarship (top 2%) &middot; HKSAR Government Scholarship &middot; Dean's List (every semester)</p>
         </div>
       </div>
-      <div class="entry">
-        <div class="entry-badge">
-          <div class="colored-box" style="background-color: #b8c8dc;">
-            <h2>Honors</h2>
-          </div>
-        </div>
-        <div class="entry-info">
-          <div>University Scholarship (top 2%), HKUST</div>
-          <div>HKSAR Government Scholarship</div>
-          <div>Dean's List, HKUST (every semester)</div>
-        </div>
-      </div>
+      </section>
+
+      <section class="section-header">
+        <h2>Misc</h2>
+        <p>
+          I enjoy sports and traveling outside research and work.
+          I play soccer for both the HKUST Mainland Student Soccer Team and Slowcelona FC in Seattle, usually as a midfielder ⚽️.
+          I also love exploring new places, experiencing different cultures, and meeting people along the way.
+        </p>
       </section>
 
       <footer class="site-footer">

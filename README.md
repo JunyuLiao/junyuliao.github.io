@@ -13,7 +13,7 @@ There is no build step, framework, or package manager.
 index.html        Homepage content (bio, research, publications, experience,
                   education & honors)
 stylesheet.css    All styles: fonts, colors, layout, mobile breakpoint
-images/           Profile photo, 160x160 thumbnails, favicons
+images/           Profile photo, institution logos, favicons
 data/             Downloadable CV and other files
 .nojekyll         Tells GitHub Pages to serve files as-is (no Jekyll build)
 ```
@@ -29,17 +29,13 @@ copied, edited, or reordered.
 - **CV**: the current CV is linked as `data/Junyu_Liao_CV.pdf` from the
   `bio-links` paragraph near the top of `index.html`.
 - **Publications**: each item is an `<article class="paper">`
-  block. Copy an existing block and edit the thumbnail, title, authors, venue,
-  links, and one- or two-sentence description. Keep your own name in
+  block. Copy an existing block and edit the title, authors, status, and links
+  as applicable. Keep your own name in
   `<strong>`. Add `highlighted` to the class (`class="paper highlighted"`) to
   give an item the yellow background.
-- **Thumbnails**: use 160x160 images (export at 320x320 for sharp display on
-  high-DPI screens) and put them in `images/`. Use `.jpg` for photos and `.png`
-  for diagrams. Keep files small (ideally under 200 KB).
 - **Experience / education / honors**: each item is a `<div class="entry">`
-  block with a colored badge on the left. The badge color is set inline with
-  `style="background-color: ..."`; keep badge labels short (one word) so they
-  fit on mobile.
+  block with an institution logo on the left. Honors sit inside the degree
+  entry.
 - **Status updates**: when a paper's status changes (e.g., accepted), update its
   venue line and the project/publication lists. Keep claims consistent with
   your CV and statements.
