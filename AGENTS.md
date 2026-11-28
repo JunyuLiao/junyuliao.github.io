@@ -1,55 +1,39 @@
-# Agent Guide for `jonbarron.github.io`
+# Agent Guide for `junyuliao.github.io`
 
-This repository powers [jonbarron.info](https://jonbarron.info/), including the
-homepage (`index.html` + `stylesheet.css`) and HTML paper/project pages built
-with [`tex_to_html/`](tex_to_html/AGENTS.md).
+This repository powers Junyu Liao's academic homepage
+(<https://junyuliao.github.io/>), a single static page (`index.html` +
+`stylesheet.css`) adapted from Jon Barron's website template.
 
 ## Core Principles
 
-1.  **Keep it simple and readable**: The footer invites readers to reuse the
-    site's source code. Keep HTML, CSS, and minimal vanilla JS clean and
-    human-readable — no build bundlers, CSS frameworks, or giant inlined base64
-    blobs in `stylesheet.css`.
-2.  **Single source of truth (`stylesheet.css`)**: `stylesheet.css` defines all
-    `@font-face` rules (`Lato` + `Source Code Pro`, `font-display: block`),
-    shared CSS custom properties (`:root` colors & font stacks), and antialiased
-    font rendering. Paper pages (`tex_to_html/paper.css`) and interactive demos
-    inherit from `../stylesheet.css` rather than loading duplicate Google Fonts
-    stylesheets.
-3.  **Compile papers from LaTeX**: Never hand-edit generated paper HTML; see
-    [`tex_to_html/AGENTS.md`](tex_to_html/AGENTS.md) for compiling `.tex`
-    sources via `tex_to_html/tex_to_html.py`.
+1.  **Keep it simple and readable**: Plain HTML and CSS only. No build tools,
+    frameworks, bundlers, tracking scripts, or inlined base64 blobs.
+2.  **Single stylesheet**: `stylesheet.css` defines all fonts (`Lato` +
+    `Source Code Pro`), shared CSS custom properties (`:root` colors and font
+    stacks), layout, and the `<= 640px` mobile breakpoint.
+3.  **Accurate content**: Content must match the owner's CV and application
+    materials. Do not invent results, honors, or publication status; keep
+    qualifiers such as "preprint", "under review", "preliminary", and
+    "in preparation".
+4.  **Keep attribution**: Keep the footer link to Jon Barron's template.
+5.  **GitHub Pages compatible**: Use relative paths; keep `.nojekyll`. Do not
+    add a `CNAME` unless the owner sets up a custom domain.
 
 ## Color Policy
 
-*   `#000000` (`--text`): All primary content and metadata (prose, headings,
-    authors, emails, affiliations, venues, captions, tables, references, code
-    body, and bold Python keywords).
-*   `#555555` (`--text-muted`): **Chrome only** — `/` separators, footers,
-    sidebar TOC links, margin equation numbers, hover `#` anchors, `Copy`
-    buttons, and code/algorithm comments.
-*   `#1772d0` (`--accent`) / `#f09228` (`--accent-hover`): **Clickable links and
-    active navigation only** (never in code syntax highlighting or non-link UI).
-*   `#ffffd0` (`--highlight-bg`): Highlighted homepage paper rows and `:target`
-    jump highlights in papers.
+*   `#000000` (`--text`): All primary content (prose, headings, authors,
+    venues, dates).
+*   `#555555` (`--text-muted`): Chrome only — `/` link separators and footer.
+*   `#1772d0` (`--accent`) / `#f09228` (`--accent-hover`): Clickable links only.
+*   `#ffffd0` (`--highlight-bg`): Optional highlighted paper rows.
 
 ## Typography Policy
 
-*   **Homepage (`index.html`)**: `32px` title (`h1`), `22px` section headings
-    (`h2`), **`14px` body** with Lato's default `normal` (`~1.20`) line-height
-    (preserving the signature compact density beside `160×160` thumbnails), and
-    `13px` footer.
-*   **Paper pages (`tex_to_html/paper.css`)**:
-    *   `32px` title (`h1`), `22px` sections (`h2`), `18px` abstract title &
-        subsections (`h3`).
-    *   **`15px` regular text** (`14px` on mobile `<= 640px`, `line-height:
-        1.55`) for everything that is `\normalsize` in LaTeX: body prose,
-        abstract, author names, emails, affiliations, venue, top nav links,
-        sidebar TOC, and margin equation numbers `(1)`.
-    *   **`13px` small text** *only* for things that are `\small` /
-        `\footnotesize` in LaTeX (figure & table captions/subcaptions, tables,
-        bibliography, `Source Code Pro` code listings & inline `code`, algorithm
-        floats, footnotes) plus small UI chrome (footer, hover popovers, `Copy`
-        buttons, and demo widget controls).
-    *   **KaTeX math (`1.14em`)**: Scaled to optically match Computer Modern's
-        smaller x-height (`0.431em`) to Lato (`0.507em`).
+*   `32px` name (`h1`), `22px` section headings (`h2`), **`14px` body** with
+    Lato's default `normal` (`~1.20`) line-height beside `160x160` thumbnails,
+    and `13px` footer.
+
+## Validation
+
+Preview with `python3 -m http.server 8000`, check desktop and ~375px mobile
+widths, and confirm every local `src`/`href` in `index.html` exists.

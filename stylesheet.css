@@ -1,37 +1,28 @@
 /* ==========================================================================
-   Site-Wide Fonts & Design Policy (shared across homepage, papers, and demos)
+   Site-Wide Fonts & Design Policy
    --------------------------------------------------------------------------
-   Fonts (single source of truth — loaded lazily by unicode-range & usage):
+   Adapted from Jon Barron's website template
+   (https://github.com/jonbarron/jonbarron.github.io).
+
+   Fonts (loaded lazily by unicode-range & usage):
      --font-sans  Lato (400/700 normal & italic, v25 woff2)
      --font-mono  Source Code Pro (400–700 variable, v32 woff2)
 
    Colors:
-     --bg            #ffffff  Page, button, and popover background.
-     --bg-code       #f7f7f5  Code listing, inline code & control surface.
-     --border        #e4e4e0  Hairline dividers & borders (~black!15).
-     --text          #000000  All primary content & paper metadata (prose,
-                              headings, authors, affiliations, venues, emails,
-                              captions, tables, references, code body/keywords).
-     --text-muted    #555555  Chrome ONLY: nav/link separators (/), footers,
-                              sidebar TOC, eq numbers, hover # anchors, Copy
-                              buttons, and code comments. Never use for main
-                              content or paper metadata.
-     --accent        #1772d0  Clickable links & active navigation ONLY. Never
-                              use for non-clickable elements or code keywords.
-     --accent-hover  #f09228  Hover/focus state for links & interactive chrome.
-     --highlight-bg  #ffffd0  Highlighted paper rows & :target jump highlights.
-     (Homepage-only accents: award badges #d40000 / #c64848, Miscellanea boxes.)
+     --bg            #ffffff  Page background.
+     --bg-code       #f7f7f5  Inline code surface.
+     --border        #e4e4e0  Hairline dividers & borders.
+     --text          #000000  All primary content (prose, headings, authors,
+                              venues, dates).
+     --text-muted    #555555  Chrome ONLY: link separators (/) and footer.
+     --accent        #1772d0  Clickable links ONLY.
+     --accent-hover  #f09228  Hover/focus state for links.
+     --highlight-bg  #ffffd0  Optional highlighted rows (.highlight).
+     (Section badges use the inline pastel colors set in index.html.)
 
    Typography:
-     Homepage (index.html): 32px title, 22px h2, 14px body (normal ~1.2 leading),
-                            13px footer.
-     Papers (paper.css):    32px title, 22px h2, 18px h3/abstract, 15px regular
-                            text (prose, authors, emails, affiliations, venue,
-                            top nav, TOC, eq numbers; 14px on mobile <= 640px),
-                            13px ONLY for LaTeX-\small equivalents (fig/table
-                            captions, tables, bibliography, code, algorithms,
-                            footnotes) and small UI chrome (footer, popups,
-                            Copy buttons). KaTeX math scaled to 1.14em.
+     32px name (h1), 22px section headings (h2), 14px body (normal ~1.2
+     leading), 13px footer.
    ========================================================================== */
 
 /* Lato — latin-ext italic 400 */
@@ -211,6 +202,7 @@ h2 {
 .bio-photo img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
   display: block;
   object-fit: cover;
   border-radius: 50%;
@@ -237,6 +229,10 @@ h2 {
   background-color: var(--highlight-bg);
 }
 
+.paper.highlighted {
+  background-color: var(--highlight-bg);
+}
+
 .papers {
   display: flex;
   flex-direction: column;
@@ -245,27 +241,23 @@ h2 {
 }
 
 .paper,
-.misc-row {
+.entry {
   display: grid;
   grid-template-columns: 192px minmax(0, 1fr);
   align-items: center;
 }
 
-.paper.highlighted {
-  background-color: var(--highlight-bg);
-}
-
 .paper-media,
-.misc-badge {
+.entry-badge {
   padding: 16px;
 }
 
-.misc-badge {
+.entry-badge {
   text-align: center;
 }
 
 .paper-info,
-.misc-links {
+.entry-info {
   padding: 8px;
 }
 
@@ -283,66 +275,23 @@ h2 {
 }
 
 .paper-authors a,
-.paper-authors strong,
-.paper-authors .author {
+.paper-authors strong {
   white-space: nowrap;
-}
-
-.award {
-  color: #d40000;
-}
-
-.award-highlight {
-  color: #c64848;
 }
 
 .paper-desc {
   margin: 14px 0 0;
 }
 
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
+.entry-desc {
+  margin: 8px 0 0;
 }
 
-.one-short,
-.one-short .two {
-  height: 120px;
-}
-
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease-in-out;
-}
-
-.one img,
 .paper-media > img {
-  width: 100%;
+  width: 160px;
+  max-width: 100%;
   height: auto;
   display: block;
-}
-
-.one video {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-@media (hover: hover) {
-  .paper:hover > .paper-media > .one > .two {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-.paper.hover-active > .paper-media > .one > .two {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 .colored-box {
@@ -350,6 +299,10 @@ h2 {
   padding: 20px;
   display: inline-block;
   border-radius: 10px;
+}
+
+.entry-badge .colored-box {
+  width: 128px;
 }
 
 .site-footer {
@@ -390,32 +343,25 @@ h2 {
   }
 
   .paper,
-  .misc-row {
+  .entry {
     grid-template-columns: 124px minmax(0, 1fr);
   }
 
   .paper-media,
-  .misc-badge {
+  .entry-badge {
     padding: 12px 8px 12px 12px;
   }
 
   .paper-info,
-  .misc-links {
+  .entry-info {
     padding: 10px 12px 10px 6px;
   }
 
-  .one,
-  .two {
+  .paper-media > img {
     width: 104px;
-    height: 104px;
   }
 
-  .one-short,
-  .one-short .two {
-    height: 78px;
-  }
-
-  .colored-box {
+  .entry-badge .colored-box {
     padding: 12px 8px;
     width: 104px;
   }
