@@ -33,8 +33,8 @@ copied, edited, or reordered.
   as applicable. Keep your own name in
   `<strong>`. Add `highlighted` to the class (`class="paper highlighted"`) to
   give an item the yellow background.
-- **Experience / education / honors**: each item is a `<div class="entry">`
-  block with an institution logo on the left. Honors sit inside the degree
+- **Experience / education / honors**: each item is an `<article class="entry">`
+  with a logo, a heading and details, and a body. Honors sit inside the degree
   entry.
 - **Status updates**: when a paper's status changes (e.g., accepted), update its
   venue line and the project/publication lists. Keep claims consistent with
