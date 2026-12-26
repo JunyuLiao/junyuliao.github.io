@@ -29,7 +29,7 @@
             I also interned at <a href="https://www.tencentcloud.com/">Tencent Cloud</a>, where I built agents for cloud network troubleshooting.
           </p>
           <p>
-            I am applying to Ph.D. and M.S. programs in computer science for Fall 2027.
+            I am applying to graduate programs in Computer Science for Fall 2027.
           </p>
           <p class="bio-links">
             <a href="mailto:jy204659@gmail.com">Email</a> &nbsp;/&nbsp;
@@ -47,7 +47,7 @@
       <section class="section-header">
         <h2>Research</h2>
         <p>
-          I'm broadly interested in AI systems, especially efficient inference and serving under new architecture and systems.
+          I'm broadly interested in AI systems, particularly efficient inference and serving for emerging model architectures and stateful agentic workloads.
           My current work studies adaptive sparse attention for diffusion language models: how local optimizations affect full trajectories, and how to co-design algorithms and runtimes for real GPU speedups.
           I'm also interested in systems for agentic inference, where model calls, context, tools, and environment state jointly determine end-to-end task completion.
           Earlier, I worked on interactive preference learning over high-dimensional databases.
@@ -61,18 +61,18 @@
             <img src="images/illinois-block-i.svg" alt="" width="242" height="350">
           </div>
           <header class="entry-info">
-            <h3>Research Intern</h3>
+            <h3>Visiting Research Intern</h3>
             <div><a href="https://siebelschool.illinois.edu/">University of Illinois Urbana-Champaign</a></div>
             <div>May 2026 &ndash; Present &nbsp;&middot;&nbsp; Champaign, IL</div>
           </header>
           <div class="entry-body">
             <div>Advisor: <a href="https://www.fanlai.me/">Fan Lai</a></div>
-            <p>Proposed Stable-dLLM, a training-free block-sparse attention framework for diffusion language models. Formulated a dynamic budget allocator that distributes each layer’s shared budget across heads by normalized leftover attention mass, co-designed with hardware-constraints, and built Hopper CUDA and Triton kernels for native dLLM decoding.</p>
+            <p>Proposed Stable-dLLM, a training-free block-sparse attention framework for diffusion language models (dLLMs) that eliminates closed-loop denoising step inflation and preserves native generation quality across three model families. Formulated a calibration-free, minimax-optimal cross-head sparsity budget allocator via normalized residual attention mass with hardware-aligned constraints (zero-copy sink folding and a 2&times; per-head cap), alongside an exact fused inter-block transition (1.5&ndash;1.8&times; faster) backed by an analytical roofline rule. Built CUDA-graphed FlashAttention-4 and Triton pipelines on H100 with FP8-quantized key selection and fused split-KV attention, outperforming six baselines with up to 1.55&times; end-to-end decode speedup (3.0&ndash;5.5&times; global attention).</p>
           </div>
         </article>
         <article class="entry">
           <div class="entry-logo">
-            <img src="images/tencent-cloud.png" alt="" width="32" height="32">
+            <img src="images/tencent-cloud.svg" alt="" width="24" height="24">
           </div>
           <header class="entry-info">
             <h3>Software Engineer Intern</h3>
@@ -102,14 +102,15 @@
       <section class="publications">
         <h2>Publications</h2>
         <article class="paper">
+          <div class="papertitle">Stable-dLLM: Trajectory-Preserving Block-Sparse Attention for Diffusion LLMs</div>
+          <div class="paper-authors"><strong>Junyu Liao</strong><sup>*</sup>, Yuhan Ding<sup>*</sup>, H. Chen<sup>*</sup>, <a href="https://www.fanlai.me/">Fan Lai</a> (<sup>*</sup>equal contribution)</div>
+          <div class="paper-venue"><em>Manuscript in preparation for ICML 2027</em></div>
+        </article>
+        <article class="paper">
           <div class="papertitle">High-dimensional Regret Minimization</div>
           <div class="paper-authors"><strong>Junyu Liao</strong>, <a href="https://personal.denison.edu/~lalla/">Ashwin Lall</a>, <a href="https://www.cs.miami.edu/home/ogihara/">Mitsunori Ogihara</a>, <a href="https://www.cse.ust.hk/~raywong/">Raymond Chi-Wing Wong</a></div>
           <div class="paper-venue"><em>arXiv preprint</em> &mdash; under review at ICDE 2027</div>
-          <div><a href="https://arxiv.org/abs/2512.24078">arXiv</a></div>
-        </article>
-        <article class="paper">
-          <div class="papertitle">Stable-dLLM: Trajectory-Preserving Block-Sparse Attention for Diffusion LLMs</div>
-          <div class="paper-venue"><em>Manuscript in preparation for ICML 2027</em></div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2512.24078">arXiv</a> &nbsp;/&nbsp; <a href="https://github.com/JunyuLiao/High-dimensional-Regret-Minimization">Code</a></div>
         </article>
       </section>
 
@@ -142,6 +143,7 @@
 
       <footer class="site-footer">
         <p>
+          Last updated: Dec 2026 &nbsp;&middot;&nbsp;
           Website design adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's source code</a>.
         </p>
       </footer>

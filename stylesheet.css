@@ -227,10 +227,15 @@ h2 {
 
 .paper {
   margin-top: 12px;
+  line-height: 1.4;
 }
 
 .paper.highlighted {
   background-color: var(--highlight-bg);
+}
+
+.paper-links {
+  color: var(--text-muted);
 }
 
 .entries > h2 {
@@ -297,6 +302,10 @@ h2 {
 .paper-authors a,
 .paper-authors strong {
   white-space: nowrap;
+}
+
+.paper-authors sup {
+  line-height: 0;
 }
 
 .site-footer {
